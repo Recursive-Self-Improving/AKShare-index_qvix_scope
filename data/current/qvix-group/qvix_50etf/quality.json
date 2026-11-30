@@ -4,14 +4,14 @@
   "comparator": {
     "origin": {
       "path": "current/sh000001/result.json",
-      "sha256": "85ed7efe11236374031bc12b42ec617e02a209fd110b2e720ed4f99d2cbd78df",
+      "sha256": "c1f8fc5f608d4ecec3980004844c6d336e373c2ebd0e987f26dc46d766894911",
       "kind": "result"
     },
     "csv": "current/sh000001/observations.csv",
-    "csv_sha256": "b2a5e64a2532828894fb7edd978abb6420444c403eae5097d7de7571d3d505dd",
-    "successful_at": "2026-11-27T19:28:42.406099+00:00",
+    "csv_sha256": "d471493fddd3864168043f4012336baa7d91c5ab0ecfb81233a9a2199f78a779",
+    "successful_at": "2026-11-30T11:36:00.759219+00:00",
     "feed": "sh000001",
-    "raw_sha256": "cc42e68edeb71506254d40fd605d7f3491d7caaa7ba2d819d3d0542ce5ed298f",
+    "raw_sha256": "f67411f8cec18a2912d9f16578cca13197fb9ac5dbcd876d093cd9433c34f9f4",
     "stale_reuse": false
   },
   "dates": {

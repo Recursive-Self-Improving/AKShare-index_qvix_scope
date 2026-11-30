@@ -1,99 +1,99 @@
 {
-  "group_id": "47088c0977734207afa2a958bbf1da94",
+  "group_id": "ecefc67a78a44344bcee789ff1d6981b",
   "window": [
     "2000-01-01",
-    "2026-11-27"
+    "2026-11-30"
   ],
   "comparators": {
     "qvix_50index": {
       "origin": {
         "path": "current/sh000001/result.json",
-        "sha256": "85ed7efe11236374031bc12b42ec617e02a209fd110b2e720ed4f99d2cbd78df",
+        "sha256": "c1f8fc5f608d4ecec3980004844c6d336e373c2ebd0e987f26dc46d766894911",
         "kind": "result"
       },
       "csv": "current/sh000001/observations.csv",
-      "csv_sha256": "b2a5e64a2532828894fb7edd978abb6420444c403eae5097d7de7571d3d505dd",
-      "successful_at": "2026-11-27T19:28:42.406099+00:00",
+      "csv_sha256": "d471493fddd3864168043f4012336baa7d91c5ab0ecfb81233a9a2199f78a779",
+      "successful_at": "2026-11-30T11:36:00.759219+00:00",
       "feed": "sh000001",
-      "raw_sha256": "cc42e68edeb71506254d40fd605d7f3491d7caaa7ba2d819d3d0542ce5ed298f",
+      "raw_sha256": "f67411f8cec18a2912d9f16578cca13197fb9ac5dbcd876d093cd9433c34f9f4",
       "stale_reuse": false
     },
     "qvix_50etf": {
       "origin": {
         "path": "current/sh000001/result.json",
-        "sha256": "85ed7efe11236374031bc12b42ec617e02a209fd110b2e720ed4f99d2cbd78df",
+        "sha256": "c1f8fc5f608d4ecec3980004844c6d336e373c2ebd0e987f26dc46d766894911",
         "kind": "result"
       },
       "csv": "current/sh000001/observations.csv",
-      "csv_sha256": "b2a5e64a2532828894fb7edd978abb6420444c403eae5097d7de7571d3d505dd",
-      "successful_at": "2026-11-27T19:28:42.406099+00:00",
+      "csv_sha256": "d471493fddd3864168043f4012336baa7d91c5ab0ecfb81233a9a2199f78a779",
+      "successful_at": "2026-11-30T11:36:00.759219+00:00",
       "feed": "sh000001",
-      "raw_sha256": "cc42e68edeb71506254d40fd605d7f3491d7caaa7ba2d819d3d0542ce5ed298f",
+      "raw_sha256": "f67411f8cec18a2912d9f16578cca13197fb9ac5dbcd876d093cd9433c34f9f4",
       "stale_reuse": false
     },
     "qvix_100etf": {
       "origin": {
         "path": "current/sz399330/result.json",
-        "sha256": "f5e3d66b64c505a88b11ee5d4a1bd062e6811e7de6dd027e2c0a285fa445c88a",
+        "sha256": "5aad097bbff0f6521e698359bc25c2cde82f055e0bbd753d75b796913539f32f",
         "kind": "result"
       },
       "csv": "current/sz399330/observations.csv",
-      "csv_sha256": "f60b5fd497c1889230fff4dc37456a38cf6b53756cac30c1887bd3d018359345",
-      "successful_at": "2026-11-27T19:28:45.085497+00:00",
+      "csv_sha256": "336ab24aebd815b64c0600b4f17d14155d82eded8df3d22cb58a32fb242bf361",
+      "successful_at": "2026-11-30T11:36:02.941156+00:00",
       "feed": "sz399330",
-      "raw_sha256": "f435a91cbe4aa7283a8ac7482fcd7107db369273df965071267418571593adec",
+      "raw_sha256": "d1f9c4d28d14b20c5c44a2913a25a8f7f7c76d348839f98f516880a6014a39f4",
       "stale_reuse": false
     },
     "qvix_300index": {
       "origin": {
         "path": "current/sh000300/result.json",
-        "sha256": "1eea3cd069fca5f9c12f14fcc506f3bc624f35b3a7534a5c720c3670bcbcd95b",
+        "sha256": "8774ed910115b43cd009d08e41b202dedc57edf6c35100c00e449c7eff1f0e24",
         "kind": "result"
       },
       "csv": "current/sh000300/observations.csv",
-      "csv_sha256": "5c297a8e481609e069aba5378dd699d07ea884eb0ff84aca45f4aa72f008deb9",
-      "successful_at": "2026-11-27T19:28:46.386545+00:00",
+      "csv_sha256": "4fc407ee1878d01881c534b629a8261272cee933582f3bb8b0feebb8df1c5217",
+      "successful_at": "2026-11-30T11:36:04.134235+00:00",
       "feed": "sh000300",
-      "raw_sha256": "b026b0fe52b139dd1a05ece6b52e6326276de03334e45ad1e312fe3494937a0d",
+      "raw_sha256": "3d692bf576ac7cf04523bc0adf3d4c05dbb1fc57eb3f8e08ace11f1f000b6ca0",
       "stale_reuse": false
     },
     "qvix_300etf": {
       "origin": {
         "path": "current/sh000300/result.json",
-        "sha256": "1eea3cd069fca5f9c12f14fcc506f3bc624f35b3a7534a5c720c3670bcbcd95b",
+        "sha256": "8774ed910115b43cd009d08e41b202dedc57edf6c35100c00e449c7eff1f0e24",
         "kind": "result"
       },
       "csv": "current/sh000300/observations.csv",
-      "csv_sha256": "5c297a8e481609e069aba5378dd699d07ea884eb0ff84aca45f4aa72f008deb9",
-      "successful_at": "2026-11-27T19:28:46.386545+00:00",
+      "csv_sha256": "4fc407ee1878d01881c534b629a8261272cee933582f3bb8b0feebb8df1c5217",
+      "successful_at": "2026-11-30T11:36:04.134235+00:00",
       "feed": "sh000300",
-      "raw_sha256": "b026b0fe52b139dd1a05ece6b52e6326276de03334e45ad1e312fe3494937a0d",
+      "raw_sha256": "3d692bf576ac7cf04523bc0adf3d4c05dbb1fc57eb3f8e08ace11f1f000b6ca0",
       "stale_reuse": false
     },
     "qvix_cyb": {
       "origin": {
         "path": "current/sz399006/result.json",
-        "sha256": "987c6146699f01b4749d055c9e48fc219068c79b48665f1a9fe3c562722ff1a9",
+        "sha256": "c8bf281a1ec2a29ed7002db26d55d9f0070dbf1a751397f47335982d96429210",
         "kind": "result"
       },
       "csv": "current/sz399006/observations.csv",
-      "csv_sha256": "db1a90f7a89c9c0c4fcb73004806e26f259826daaa2e5876ede0ae042e87750e",
-      "successful_at": "2026-11-27T19:28:47.611898+00:00",
+      "csv_sha256": "cd812ff9cdb73b8b9a91732728fd7f50863936baf8959ee95d7368a8390655d9",
+      "successful_at": "2026-11-30T11:36:05.274994+00:00",
       "feed": "sz399006",
-      "raw_sha256": "517db5bf22408618926b478f9cc31b6e612a50aa0acefc5f7a5e522529e59b68",
+      "raw_sha256": "6ed93ddcf0a9f5900836d8ccd77c48f9627d96b2c79d91dd664c042ab56cdea5",
       "stale_reuse": false
     },
     "qvix_kcb": {
       "origin": {
         "path": "current/sh000688/result.json",
-        "sha256": "2700558b5da30087e494b62005ba938be9f891aac629b6e78f6dba8d89d42108",
+        "sha256": "dc07de8b396f497444b3b3bc717f8eea2de8cc7031dc52753e5bcd0cbd77cfae",
         "kind": "result"
       },
       "csv": "current/sh000688/observations.csv",
-      "csv_sha256": "b4d14e30e109d3b5d29860d51fb2b599d06f79387b0e209710ecf1619a0bcefd",
-      "successful_at": "2026-11-27T19:28:51.394765+00:00",
+      "csv_sha256": "a840c34bff4495efad743cfd2cdc12035b6b8e88982d2c5f48092758775cae64",
+      "successful_at": "2026-11-30T11:36:08.710970+00:00",
       "feed": "sh000688",
-      "raw_sha256": "a1e4fcff0e92a697d0174c0cca8dbf5a0facd6a51a10a0581da7171904b5dcf5",
+      "raw_sha256": "b35209fba7c3099be794b2554bcf420f9fd0d6a286d70564638f72f4f19a3789",
       "stale_reuse": false
     }
   }

@@ -1,9 +1,9 @@
 {
   "feed": "qvix_kcb",
-  "attempted_at": "2026-11-27T19:28:56.073091+00:00",
+  "attempted_at": "2026-11-30T11:36:15.220605+00:00",
   "window": [
     "2000-01-01",
-    "2026-11-27"
+    "2026-11-30"
   ],
   "versions": {
     "akshare": "1.20.53",
@@ -15,7 +15,7 @@
     5,
     300
   ],
-  "group_id": "47088c0977734207afa2a958bbf1da94",
+  "group_id": "ecefc67a78a44344bcee789ff1d6981b",
   "invocation": "index_option_kcb_qvix()",
   "invoked": true,
   "columns": [
@@ -27,11 +27,11 @@
   ],
   "status": "partial",
   "schema": "qvix-comparison-v4",
-  "successful_at": "2026-11-27T19:28:56.187112+00:00",
-  "acquired_at": "2026-11-27T19:28:54.821201+00:00",
+  "successful_at": "2026-11-30T11:36:15.318846+00:00",
+  "acquired_at": "2026-11-30T11:36:14.118949+00:00",
   "shared": {
     "path": "current/qvix-group/group.json",
-    "sha256": "76e54035fb32a19aad7c8dab499d019561f5a02624c9c6a90417c23d4e081969"
+    "sha256": "f6a3dd5a704572f27367e59e4c818f600a043201faf496df9e2c8f7b3f451c00"
   },
   "accounting": {
     "algorithm": "qvix-comparison-v4",
@@ -39,14 +39,14 @@
     "comparator": {
       "origin": {
         "path": "current/sh000688/result.json",
-        "sha256": "2700558b5da30087e494b62005ba938be9f891aac629b6e78f6dba8d89d42108",
+        "sha256": "dc07de8b396f497444b3b3bc717f8eea2de8cc7031dc52753e5bcd0cbd77cfae",
         "kind": "result"
       },
       "csv": "current/sh000688/observations.csv",
-      "csv_sha256": "b4d14e30e109d3b5d29860d51fb2b599d06f79387b0e209710ecf1619a0bcefd",
-      "successful_at": "2026-11-27T19:28:51.394765+00:00",
+      "csv_sha256": "a840c34bff4495efad743cfd2cdc12035b6b8e88982d2c5f48092758775cae64",
+      "successful_at": "2026-11-30T11:36:08.710970+00:00",
       "feed": "sh000688",
-      "raw_sha256": "a1e4fcff0e92a697d0174c0cca8dbf5a0facd6a51a10a0581da7171904b5dcf5",
+      "raw_sha256": "b35209fba7c3099be794b2554bcf420f9fd0d6a286d70564638f72f4f19a3789",
       "stale_reuse": false
     },
     "ordered": false,
@@ -163,8 +163,8 @@
   "csv": "current/qvix-group/qvix_kcb/observations.csv",
   "csv_sha256": "efdca62445bc108fc1efd970d329110705d59ec23c1652e839a66639a8cd84b0",
   "quality": "current/qvix-group/qvix_kcb/quality.json",
-  "quality_sha256": "ddaa6c2118770ce2b56221122e04597214b181f5c2e71ed5e11333d31ec6d67f",
+  "quality_sha256": "bae03a38002a9f1094abe95609961cf4596ce2934c4da00325c4459c6f17a2a0",
   "wrapper": "current/qvix-group/qvix_kcb/wrapper.csv",
   "wrapper_sha256": "dc7105045f71faad451e99e67598f4f2a6f94731d069ab00da19d0b85f207ec2",
-  "finished_at": "2026-11-27T19:28:56.188151+00:00"
+  "finished_at": "2026-11-30T11:36:15.319757+00:00"
 }

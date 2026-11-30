@@ -1,9 +1,9 @@
 {
   "feed": "sz399673",
-  "attempted_at": "2026-11-27T19:28:48.258806+00:00",
+  "attempted_at": "2026-11-30T11:36:05.931983+00:00",
   "window": [
     "2000-01-01",
-    "2026-11-27"
+    "2026-11-30"
   ],
   "versions": {
     "akshare": "1.20.53",
@@ -18,48 +18,48 @@
   "invocation": "index_zh_daily_sina(symbol='sz399673')",
   "raw": {
     "body": "current/sz399673/response-0.body",
-    "sha256": "94044e58049cdae0c7ad688df1f287735426bb0543853a37a12e306ee37b6944",
+    "sha256": "dad0bc75354e0e1b8eb0bc49377401e394d847a0a7abc1a78d3e641629adccd0",
     "url": "https://finance.sina.com.cn/realstock/company/sz399673/hisdata/klc_kl.js?d=2020_2_4",
     "requested_url": "https://finance.sina.com.cn/realstock/company/sz399673/hisdata/klc_kl.js?d=2020_2_4",
     "status": 200,
     "headers": {
       "Server": "Tengine",
       "Content-Type": "application/x-javascript",
-      "Content-Length": "39499",
+      "Content-Length": "39535",
       "Connection": "keep-alive",
-      "Date": "Fri, 27 Nov 2026 19:28:48 GMT",
-      "Expires": "Fri, 27 Nov 2026 19:30:48 GMT",
+      "Date": "Mon, 30 Nov 2026 11:36:06 GMT",
+      "Expires": "Mon, 30 Nov 2026 11:36:17 GMT",
       "Cache-Control": "max-age=120",
-      "Via": "http/1.1 ctc.guangzhou.union.50 (ApacheTrafficServer/6.2.1 [cSsNfU]), cache24.l2so158-2[100,99,304-0,H], cache26.l2so158-2[100,0], cache26.l2so158-2[101,0], ens-cache39.l2hk11[106,106,304-0,H], ens-cache9.l2hk11[108,0], ens-cache9.l2hk11[108,0], ens-cache5.l2us5[333,333,200-0,H], ens-cache3.l2us5[334,0], ens-cache3.l2us5[335,0], ens-cache17.us37[344,343,200-0,M], ens-cache10.us37[365,0]",
-      "X-Via-CDN": "f=aliyun,s=ens-cache10.us37,c=13.71.236.244;f=sinaedge,s=ctc.guangzhou.union.59.nb.sinaedge.com,c=113.96.59.20;f=Edge,s=ctc.guangzhou.union.50,c=10.33.79.59;f=edge,s=ctc.wuqing.bsd-storage.70.nb.sinaedge.com,c=10.34.253.22;",
-      "X-Via-Edge": "17958077285281ed1090a3b4f210a4e6f7df6",
-      "X-Via-SSL": "ssl.26.sinag1.hn1.lb.sinanode.com",
-      "Edge-Copy-Time": "1795776377275",
-      "Last-Modified": "Fri, 27 Nov 2026 10:32:09 GMT",
+      "Via": "http/1.1 ctc.guangzhou.union.50 (ApacheTrafficServer/6.2.1 [cRs f ]), cache24.l2so158-2[20,20,304-0,H], cache19.l2so158-2[21,0], cache19.l2so158-2[21,0], ens-cache39.l2hk11[27,27,304-0,H], ens-cache6.l2hk11[29,0], ens-cache6.l2hk11[29,0], ens-cache5.l2us5[255,255,200-0,H], ens-cache11.l2us5[258,0], ens-cache11.l2us5[258,0], ens-cache14.us34[277,277,200-0,M], ens-cache24.us34[280,0]",
+      "X-Via-CDN": "f=aliyun,s=ens-cache24.us34,c=135.232.117.180;f=sinaedge,s=cmcc.huanan2.union.22.nb.sinaedge.com,c=113.96.59.20;f=Edge,s=ctc.guangzhou.union.50,c=10.67.2.22",
+      "X-Via-Edge": "17960385661502ad6090a1602430a4227eb56",
+      "X-Via-SSL": "ssl.26.sinag1.hj4.lb.sinanode.com",
+      "Edge-Copy-Time": "1796034523676",
+      "Last-Modified": "Mon, 30 Nov 2026 10:26:23 GMT",
       "Vary": "Accept-Encoding",
-      "ETag": "\"6b095c29-c8e4\"",
+      "ETag": "W/\"6b0d4f4f-c914\"",
       "Content-Encoding": "gzip",
       "Age": "0",
-      "Ali-Swift-Global-Savetime": "1795807728",
-      "X-Cache": "MISS TCP_MISS dirn:11:77037920",
-      "X-Swift-SaveTime": "Fri, 27 Nov 2026 19:28:48 GMT",
+      "Ali-Swift-Global-Savetime": "1796038566",
+      "X-Cache": "MISS TCP_REFRESH_MISS dirn:12:154702113",
+      "X-Swift-SaveTime": "Mon, 30 Nov 2026 11:36:06 GMT",
       "X-Swift-CacheTime": "120",
       "Timing-Allow-Origin": "*",
-      "EagleId": "9b66829e17958077283816572e"
+      "EagleId": "a3b53cac17960385659967147e"
     },
     "encoding": "utf-8",
-    "retrieved_at": "2026-11-27T19:28:48.774927+00:00",
+    "retrieved_at": "2026-11-30T11:36:06.298372+00:00",
     "http_decompressed": true
   },
   "transport": "current/sz399673/transport.json",
-  "transport_sha256": "29daaac8e0284284c72449a774d9c2bb85c2f49005482a83ded1176eb5279b2f",
+  "transport_sha256": "828a30829dcc7b428e41debb6f16d84e9883b69ca49284e9b1777b6a031326b7",
   "status": "success",
   "csv": "current/sz399673/observations.csv",
-  "csv_sha256": "c30bfa8f3bce178fb31611ac70fc3c9748e0aea38539ce712ed8bbe31b423783",
-  "count": 3027,
+  "csv_sha256": "b2c350a1c88da25a43cb8cea7f022a5afa81ab427f84f83aed2fdccb0a3b3b9b",
+  "count": 3028,
   "range": [
     "2014-06-18",
-    "2026-11-27"
+    "2026-11-30"
   ],
   "identity": {
     "official_name": "创业板50指数",
@@ -68,6 +68,6 @@
     "citation": "https://www.szse.cn/www/disclosure/notice/general/t20140617_501247.html"
   },
   "retrospective_count": 0,
-  "successful_at": "2026-11-27T19:28:48.931639+00:00",
-  "finished_at": "2026-11-27T19:28:48.931654+00:00"
+  "successful_at": "2026-11-30T11:36:06.440600+00:00",
+  "finished_at": "2026-11-30T11:36:06.440620+00:00"
 }
