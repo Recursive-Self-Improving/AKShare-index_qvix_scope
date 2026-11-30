@@ -15,8 +15,9 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from app.core import (
-    INDICES, OHLC, QVIX_FEEDS, SCHEMA, artifact_ref, atomic, bounds, common_qvix,
-    compact_quality, comparator_history, csv_bytes, decode, load_manifest, now, qvix_artifacts, selected, sha,
+    INDICES, LEGACY_QVIX_URL, OHLC, QVIX_FEEDS, QVIX_URL, SCHEMA, SINA_URLS, artifact_ref, atomic,
+    bounds, common_qvix, compact_quality, comparator_history, csv_bytes, decode, load_manifest, now,
+    qvix_artifacts, selected, sha,
 )
 from app.identities import IDENTITIES
 
@@ -47,9 +48,13 @@ def durable_bytes(path, content):
 
 
 @contextmanager
-def capture_http(root, directory, timeout):
+def capture_http(root, directory, source):
     import requests
     from akshare.utils import http
+    if source == "qvix-group":
+        endpoint, timeout = QVIX_URL, QVIX_HTTP_TIMEOUT
+    else:
+        endpoint, timeout = SINA_URLS[source], INDEX_HTTP_TIMEOUT
     captures = []
     def capture(response, *args, **kwargs):
         body = response.content
@@ -62,8 +67,16 @@ def capture_http(root, directory, timeout):
                          "http_decompressed": True})
         atomic(directory / "transport.json", captures)
         return response
-    def get(url, **kwargs):
-        return requests.get(url, **kwargs, timeout=timeout, hooks={"response": capture})
+    def get(url, *, params=None):
+        # AKShare names its QVIX CSV with HTTP. Upgrade that exact input before any I/O.
+        if url == LEGACY_QVIX_URL:
+            url = QVIX_URL
+        if requests.Request("GET", url, params=params).prepare().url != endpoint:
+            raise ValueError("unexpected provider endpoint")
+        response = requests.get(endpoint, timeout=timeout, allow_redirects=False, hooks={"response": capture})
+        if response.status_code != 200:
+            raise ValueError(f"provider returned HTTP {response.status_code}")
+        return response
     original = http.get
     http.get = get
     try:
@@ -93,7 +106,7 @@ def worker(feed, directory, start, end):
     root = directory.parents[1]
     result = attempt(feed, [start, end])
     result["invocation"] = f"index_zh_daily_sina(symbol={feed!r})"
-    with capture_http(root, directory, INDEX_HTTP_TIMEOUT) as captures:
+    with capture_http(root, directory, feed) as captures:
         try:
             ak.index_zh_daily_sina(symbol=feed)
             result.update(transport(root, directory, captures))
@@ -131,7 +144,7 @@ def group_worker(directory):
     group = None
     shared_error = None
     try:
-        with capture_http(root, directory, QVIX_HTTP_TIMEOUT) as captures:
+        with capture_http(root, directory, "qvix-group") as captures:
             def loader():
                 nonlocal group, shared_error
                 if shared_error:

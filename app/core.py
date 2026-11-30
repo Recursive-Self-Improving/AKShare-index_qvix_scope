@@ -17,10 +17,16 @@ INDICES = {
 }
 PUBLICATION = {code: identity["release_date"] for code, identity in IDENTITIES.items()}
 SCHEMA = "qvix-comparison-v4"
+SINA_URLS = {
+    code: f"https://finance.sina.com.cn/realstock/company/{code}/hisdata/klc_kl.js?d=2020_2_4"
+    for code in INDICES
+}
+QVIX_URL = "https://1.optbbs.com/d/csv/d/k.csv"
+LEGACY_QVIX_URL = "http://1.optbbs.com/d/csv/d/k.csv"
 QVIX_FEEDS = {
     "qvix_" + code: {"wrapper": f"index_option_{code}_qvix", "columns": [0, *range(pos, pos + 4)],
                     "label": label + " QVIX 收盘（%）", "comparator": comp,
-                    "url": "http://1.optbbs.com/d/csv/d/k.csv"}
+                    "url": QVIX_URL}
     for code, pos, label, comp in [
         ("50index", 79, "50股指", "sh000001"), ("50etf", 1, "50ETF", "sh000001"),
         ("100etf", 75, "深证100ETF", "sz399330"), ("300index", 17, "300股指", "sh000300"),

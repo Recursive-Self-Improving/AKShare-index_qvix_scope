@@ -176,7 +176,7 @@ def prepare(root, work, identity, clock=utc_now, runner=execute, *, publish_unch
         require(runner([sys.executable, "-m", "app.chart", "--input", str(candidate_root),
                         "--output", str(stage / "index.html")], diagnostics / "chart.log") == 0,
                 "chart failed")
-        require(runner([sys.executable, "-m", "app.verify", "--input", str(candidate_root),
+        require(runner([sys.executable, "-m", "app.verify", "--require-https", "--input", str(candidate_root),
                         "--report", str(stage / "index.html")], diagnostics / "candidate.log") == 0,
                 "candidate verification failed")
         quality, details = eligibility(baseline_root, candidate_root, previous, candidate, code, invoked, finished, cutoff)

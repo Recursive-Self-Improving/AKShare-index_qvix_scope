@@ -36,9 +36,11 @@
 
 ## 启用前的外部设置
 
-- 将工作流合并到实际默认分支；允许 Actions、所固定的 actions、Python3.14.4、uv0.13.6，
+- 将工作流合并到实际默认分支；允许 Actions、所固定的 actions、Python 3.14.10、uv 0.13.10，
   并提供 runner 分钟数/磁盘/制品配额。`uv sync --frozen --no-dev` 不改变锁，不安装开发依赖。
+  `setup-uv` 使用显式 SHA-256 校验 Linux x64 安装包；升级 uv 时须一并更新摘要。
   顶层 actions 均固定经上游 tag 核对的完整 SHA；不是传递依赖锁或供应链安全认证。
+  `persist` 和 `deploy-pages` 均使用固定的 `download-artifact` v8.0.2；Pages 上传器 v5.0.0 也以完整 SHA 固定其嵌套的上传 action。
   `ubuntu-24.04` 托管镜像/Git 仍会更新。
 - 允许短期 `GITHUB_TOKEN` 直接更新默认分支，且分支保护/ruleset须兼容；不修改保护、不用PAT，
   不绕过必须PR/签名的规则。默认权限为空；prepare只读，独立publisher仅contents-write；
@@ -81,6 +83,7 @@ path/size/hash，拒绝额外/缺失路径、link、可执行模式或其他代�
 需要发布时，新鲜 `success` 或通过独立验证的新鲜 QVIX `partial` 都可持久化并部署。`partial` 保留 null 和页面质量提示；
 预期步骤完成后，`quality-status` 成功并发出 warning，摘要记录 `quality: partial`。`unchanged` 也保留质量警告，不宣称本次部署。
 共享 QVIX 采集超时导致成员获取失败，不是可发布的 `partial`；`prepare` 拒绝发布，保留上一份完整快照和报告。
+TLS 证书校验失败或提供方返回重定向也会停止发布。遇到证书过期，应等待提供方续期，不要关闭证书校验或改用 HTTP。
 应部署却失败或跳过，工作流仍失败，不把“已提交”误报成“已上线”。
 Pages仅打包精确已验证 `index.html`，部署前再次检查已持久化commit；
 event代码SHA与数据commit分开记录。Git与Pages不跨服务原子，部署失败不回滚数据，

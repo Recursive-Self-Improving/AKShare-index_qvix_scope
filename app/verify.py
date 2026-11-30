@@ -10,7 +10,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 
 from app.core import (
-    INDICES, MAPPINGS, OHLC, QVIX_FEEDS, SCHEMA, compact_quality,
+    INDICES, LEGACY_QVIX_URL, MAPPINGS, OHLC, QVIX_FEEDS, SCHEMA, SINA_URLS, compact_quality,
     csv_bytes, decode, load_manifest, origin_snapshot, replay_qvix, sha,
 )
 from app.identities import IDENTITIES
@@ -410,10 +410,10 @@ def _require_time(value, label):
     require(parsed.utcoffset() == timedelta(0), "non-UTC timestamp: " + label)
 
 
-def validate_snapshot(root, snap, feed, cache=None):
+def validate_snapshot(root, snap, feed, cache=None, *, allow_legacy_http=False):
     root = Path(root)
     cache = {} if cache is None else cache
-    key = (feed, json.dumps(snap, sort_keys=True))
+    key = (feed, allow_legacy_http, json.dumps(snap, sort_keys=True))
     if key in cache:
         return cache[key]
     require(snap["feed"] == feed and snap["status"] in ("success", "partial"), "snapshot identity")
@@ -439,7 +439,9 @@ def validate_snapshot(root, snap, feed, cache=None):
         require(group["group_id"] == snap["group_id"] and group["global_validated"] is True and
                 group["acquired_at"] == group["raw"]["retrieved_at"] == snap["acquired_at"],
                 "shared identity/time")
-        require(group["raw"]["url"] == group["raw"]["requested_url"] == QVIX_FEEDS[feed]["url"],
+        url = group["raw"]["url"]
+        require(url == group["raw"]["requested_url"] and
+                (url == QVIX_FEEDS[feed]["url"] or (allow_legacy_http and url == LEGACY_QVIX_URL)),
                 "shared endpoint identity")
         config = read_ref(root, group["config"], f"{directory}/config.json")
         invocation = json.loads((root / member / "invocation.json").read_bytes())
@@ -453,7 +455,7 @@ def validate_snapshot(root, snap, feed, cache=None):
             require(comparator["feed"] == code, "fixed comparator identity")
             origin = origin_snapshot(root, comparator["origin"], code)
             csnap = origin | {"origin": comparator["origin"]}
-            validate_snapshot(root, csnap, code, cache)
+            validate_snapshot(root, csnap, code, cache, allow_legacy_http=allow_legacy_http)
             require(all(comparator[k] == csnap[k] for k in ("csv", "csv_sha256", "successful_at")) and
                     comparator["raw_sha256"] == csnap["raw"]["sha256"], "comparator origin/time/hash")
             calendar = {r["date"] for r in decode(code, (root / csnap["raw"]["body"]).read_bytes(),
@@ -470,6 +472,7 @@ def validate_snapshot(root, snap, feed, cache=None):
     else:
         require("transport" in snap and "transport_sha256" in snap, "mandatory transport provenance")
         body = check_transport(root, snap, directory)
+        require(snap["raw"]["url"] == snap["raw"]["requested_url"] == SINA_URLS[feed], "index endpoint identity")
         require(snap["identity"] == IDENTITIES[feed], "index identity")
         rows = [r for r in decode(feed, body, snap["raw"]["encoding"])
                 if snap["window"][0] <= r["date"] <= snap["window"][1]]
@@ -483,7 +486,7 @@ def validate_snapshot(root, snap, feed, cache=None):
     return rows
 
 
-def validate_manifest(root, manifest):
+def validate_manifest(root, manifest, *, allow_legacy_http=False):
     root = Path(root)
     require(manifest.get("schema") == SCHEMA and set(manifest["feeds"]) == {*INDICES, *QVIX_FEEDS},
             "incompatible active schema")
@@ -501,14 +504,16 @@ def validate_manifest(root, manifest):
         require(state["stale_reuse"] == (not usable and bool(snap)), "stale policy")
         if usable:
             require(state["attempt"] == snap, "fresh attempt identity")
-        verified[feed] = validate_snapshot(root, snap, feed, cache) if snap else []
+        verified[feed] = (validate_snapshot(root, snap, feed, cache, allow_legacy_http=allow_legacy_http)
+                          if snap else [])
     return verified
 
 
-def verify(root, report):
+def verify(root, report, *, require_https=False):
+    """Replay historical reports too; fresh candidates must use HTTPS for every accepted source."""
     root = Path(root)
     manifest = load_manifest(root)
-    data = validate_manifest(root, manifest)
+    data = validate_manifest(root, manifest, allow_legacy_http=not require_https)
     parser = Embedded()
     parser.feed(Path(report).read_text())
     require(not parser.external, "external HTML resources")
@@ -575,8 +580,9 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--input", default="data")
     parser.add_argument("--report", default="index.html")
+    parser.add_argument("--require-https", action="store_true", help="reject even historical plaintext QVIX captures")
     args = parser.parse_args()
-    verify(args.input, args.report)
+    verify(args.input, args.report, require_https=args.require_https)
 
 
 if __name__ == "__main__":

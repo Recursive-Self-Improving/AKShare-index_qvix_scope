@@ -30,10 +30,11 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
         with:
-          python-version: '3.14.4'
+          python-version: '3.14.10'
       - uses: astral-sh/setup-uv@e92bafb6253dcd438e0484186d7669ea7a8ca1cc # v6.4.3
         with:
-          version: '0.13.6'
+          version: '0.13.10'
+          checksum: 'bf65ac1a0af10f92c522d91ac096c7c0a39657647b155577e7836c2cbbb4526c'
           enable-cache: false
       - name: Refuse obsolete event before installing packages
         env:
@@ -77,12 +78,12 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
         with:
-          python-version: '3.14.4'
+          python-version: '3.14.10'
       - name: Require exact same-run artifact identifier
         env:
           ARTIFACT_ID: ${{ needs.prepare.outputs.artifact_id }}
         run: '[[ "$ARTIFACT_ID" =~ ^[0-9]+$ ]]'
-      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           artifact-ids: ${{ needs.prepare.outputs.artifact_id }}
           merge-multiple: true
@@ -112,12 +113,12 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
         with:
-          python-version: '3.14.4'
+          python-version: '3.14.10'
       - name: Require exact same-run artifact identifier
         env:
           ARTIFACT_ID: ${{ needs.prepare.outputs.artifact_id }}
         run: '[[ "$ARTIFACT_ID" =~ ^[0-9]+$ ]]'
-      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           artifact-ids: ${{ needs.prepare.outputs.artifact_id }}
           merge-multiple: true
@@ -128,7 +129,7 @@ jobs:
           RECEIPT_HASH: ${{ needs.prepare.outputs.receipt_hash }}
           DATA_COMMIT: ${{ needs.persist.outputs.commit }}
         run: python3 -I app/daily_transfer.py pages --bundle "$RUNNER_TEMP/candidate" --receipt-hash "$RECEIPT_HASH" --commit "$DATA_COMMIT" --site "$RUNNER_TEMP/site"
-      - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3.0.1
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
           path: ${{ runner.temp }}/site
           retention-days: 1

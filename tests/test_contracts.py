@@ -13,7 +13,7 @@ from app.core import (
     replay_qvix, sha, validate,
 )
 from app.fetch import acquire, completed, fetch, group_worker, main, recover_group, worker
-from app.verify import Embedded, independent_qvix, validate_manifest, verify
+from app.verify import Embedded, independent_qvix, validate_manifest, validate_snapshot, verify
 
 WINDOW = ["2000-01-01", "2026-11-16"]
 FEED = "qvix_50etf"
@@ -181,6 +181,73 @@ def group_fixture(tmp_path):
     return directory
 
 
+def test_qvix_redirect_stops_at_the_original_https_request(tmp_path, monkeypatch):
+    import requests
+    directory = group_fixture(tmp_path)
+    seen = []
+
+    def send(adapter, request, **kwargs):
+        seen.append(request.url)
+        if len(seen) > 1:
+            pytest.fail("redirect target was contacted")
+        response = requests.Response()
+        response.request, response.url, response.status_code = request, request.url, 302
+        response.headers["Location"] = "https://example.invalid/moved.csv"
+        response.raw = io.BytesIO(b"moved")
+        return response
+
+    monkeypatch.setattr(requests.adapters.HTTPAdapter, "send", send)
+    group_worker(directory)
+    assert seen == ["https://1.optbbs.com/d/csv/d/k.csv"]
+    capture, = json.loads((directory / "transport.json").read_bytes())
+    assert capture["requested_url"] == capture["url"] == seen[0] and capture["status"] == 302
+    assert all(r["status"] == "failure" for r in recover_group(tmp_path, directory).values())
+
+
+@pytest.mark.parametrize("url", [
+    "https://example.invalid/history",
+    "https://finance.sina.com.cn/realstock/company/sh000016/hisdata/klc_kl.js",
+    "http://finance.sina.com.cn/realstock/company/sh000001/hisdata/klc_kl.js",
+])
+def test_index_worker_rejects_unexpected_endpoint_before_io(tmp_path, monkeypatch, url):
+    import akshare as ak
+    import requests
+    from akshare.utils import http
+    directory = tmp_path / "current/sh000001"
+    directory.mkdir(parents=True)
+    monkeypatch.setattr(ak, "index_zh_daily_sina", lambda symbol: http.get(url, params={"d": "2020_2_4"}))
+    monkeypatch.setattr(requests.adapters.HTTPAdapter, "send", lambda *a, **kw: pytest.fail("unexpected I/O"))
+    worker("sh000001", directory, *WINDOW)
+    result = json.loads((directory / "result.json").read_bytes())
+    assert result["status"] == "failure" and "unexpected provider endpoint" in result["error"]
+    assert result["captures"] == []
+
+
+def test_historical_http_qvix_is_replayable_but_not_a_fresh_candidate(tmp_path, monkeypatch):
+    directory = group_fixture(tmp_path)
+    install_http(monkeypatch, source([("2024/1/2", [1, 2, 0, 1])]))
+    group_worker(directory)
+    group_path = directory / "group.json"
+    group = json.loads(group_path.read_bytes())
+    raw = group["raw"]
+    assert raw["url"] == raw["requested_url"] == "https://1.optbbs.com/d/csv/d/k.csv"
+    # Model an intact historical snapshot, including its original transport and result hashes.
+    raw["url"] = raw["requested_url"] = "http://1.optbbs.com/d/csv/d/k.csv"
+    transport = tmp_path / group["transport"]
+    dump(transport, [raw])
+    group["transport_sha256"] = sha(transport.read_bytes())
+    dump(group_path, group)
+    record = directory / FEED / "result.json"
+    result = json.loads(record.read_bytes())
+    result["shared"] = artifact_ref(tmp_path, str(group_path.relative_to(tmp_path)))
+    dump(record, result)
+    snap = completed(tmp_path, record)
+    cache = {}
+    assert validate_snapshot(tmp_path, snap, FEED, cache, allow_legacy_http=True)[0]["close"] == 1
+    with pytest.raises(ValueError, match="endpoint identity"):
+        validate_snapshot(tmp_path, snap, FEED, cache)
+
+
 def test_shared_loader_failure_invokes_once(tmp_path, monkeypatch):
     directory = group_fixture(tmp_path)
     calls = install_http(monkeypatch, failure=True)
@@ -274,7 +341,6 @@ def test_recovery_rejects_member_substitution_and_incomplete_commit(tmp_path, mo
 @pytest.mark.parametrize("field", ["attempted_at", "successful_at", "finished_at", "acquired_at"])
 @pytest.mark.parametrize("bad", ["missing", None, "", "2024-02-30T12:00:00Z", "2024-01-02T12:00:00"])
 def test_native_completion_times_fail_locally(tmp_path, monkeypatch, field, bad):
-    from app.verify import validate_snapshot
     directory = group_fixture(tmp_path)
     install_http(monkeypatch, source([("2024/1/2", [1, 2, 0, 1])]))
     group_worker(directory)
@@ -533,9 +599,9 @@ def offline_feeds(monkeypatch):
 
     feeds = {"qvix": source([(f"2024/1/{d}", [1, 2, 0, 1]) for d in (2, 3, 4)]),
              "failed": set(), "index_close": 10}
-    urls = {zh_sina_index_stock_hist_url.format(f): f for f in INDICES}
+    urls = {zh_sina_index_stock_hist_url.format(f) + "?d=2020_2_4": f for f in INDICES}
     def sina(symbol):
-        text = http.get(zh_sina_index_stock_hist_url.format(symbol)).text
+        text = http.get(zh_sina_index_stock_hist_url.format(symbol), params={"d": "2020_2_4"}).text
         data = json.loads(text.split("=", 1)[1])
         return pd.DataFrame({"date": pd.to_datetime(list(data)).date, "close": list(data.values())})
     def get(url, **kwargs):
