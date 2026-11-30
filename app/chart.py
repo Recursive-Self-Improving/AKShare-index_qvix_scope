@@ -37,18 +37,17 @@ def panels(root, manifest):
         snapshot = state.get("snapshot")
         layout = {
             "height": 420, "font": {"family": "inherit", "size": 12},
-            "margin": {"l": 60, "r": 60, "t": 36, "b": 30}, "dragmode": "pan",
+            "margin": {"l": 60, "r": 60, "t": 36, "b": 30}, "dragmode": "zoom",
             "xaxis": {"type": "date", "showgrid": False,
-                      "rangeslider": {"visible": True, "thickness": 0.1},
+                      "rangeslider": {"visible": True, "thickness": 0.06},
                       "rangeselector": {"x": 1, "xanchor": "right", "y": 1.02, "yanchor": "bottom",
                                         "buttons": [
                                             {"count": 1, "label": "1年", "step": "year", "stepmode": "backward"},
                                             {"count": 5, "label": "5年", "step": "year", "stepmode": "backward"},
                                             {"label": "全部", "step": "all"}]}},
-            # Only time zooms; both value axes are refitted to the visible window in the page script.
-            "yaxis": {"title": {"text": "指数点位"}, "autorange": True, "fixedrange": True, "zeroline": False},
+            "yaxis": {"title": {"text": "指数点位"}, "autorange": True, "fixedrange": False, "zeroline": False},
             "yaxis2": {"title": {"text": "QVIX（%）"}, "overlaying": "y", "side": "right",
-                       "autorange": True, "fixedrange": True, "showgrid": False, "zeroline": False},
+                       "autorange": True, "fixedrange": False, "showgrid": False, "zeroline": False},
             # Legend on the left, range buttons on the right of the same top band.
             "legend": {"orientation": "h", "x": 0, "xanchor": "left", "y": 1.02, "yanchor": "bottom",
                        "bgcolor": "rgba(0,0,0,0)"},
@@ -321,7 +320,7 @@ def build(root, output):
             '<meta name="viewport" content="width=device-width,initial-scale=1">'
             f'<title>A股指数与 QVIX</title><style>{CSS}</style></head><body><main>'
             '<header class="top"><h1>A股八大指数 × 期权隐含波动率</h1>'
-            '<p>每张图左轴为新浪指数日收盘，右轴为对应期权的 QVIX 日收盘（%）。滚轮缩放时间轴（先点一下图表，或按住 Ctrl/⌘ 滚动；触控板可双指捏合），拖动平移，左右纵轴随可见区间自动适配；下方滑条可选区间，双击复位，点图例可隐藏曲线。</p>'
+            '<p>每张图左轴为新浪指数日收盘，右轴为对应期权的 QVIX 日收盘（%）。拖动框选可缩放，下方滑条可平移，点图例可隐藏曲线。</p>'
             '<div class="key">'
             f'<span><i style="background:{INDEX_COLOR}"></i>指数收盘 · 左轴</span>'
             f'<span><i style="background:{QVIX_COLOR}"></i>QVIX · 右轴</span>'
@@ -355,48 +354,9 @@ report.panels.forEach((p,i)=>{
  l.xaxis.tickfont=l.yaxis.tickfont=l.yaxis2.tickfont={color:muted,size:11};
  l.hoverlabel={bgcolor:card,bordercolor:line,font:{color:ink}};
  if(innerWidth<640){l.margin={l:44,r:44,t:92,b:24}; Object.assign(l.xaxis.rangeselector,{x:0,xanchor:'left',y:1.24});}
- if(matchMedia('(pointer:coarse)').matches) l.dragmode=false;
- const xs=p.data.filter(t=>t.x.length);
- const bounds=xs.length?[ms(xs.map(t=>t.x[0]).sort()[0]),ms(xs.map(t=>t.x[t.x.length-1]).sort().pop())]:null;
- const g=document.getElementById('panel-'+i);
- // Page scrolling passes through until the chart is clicked; Ctrl/⌘ or a trackpad pinch zooms at once.
- let armed=false;
- // Plotly covers the page during a drag (spurious leave/up targets), so test position, not targets.
- const inside=e=>{const r=g.getBoundingClientRect();return e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom;};
- document.addEventListener('pointerdown',e=>{armed=g.contains(e.target);},true);
- for(const t of ['pointermove','pointerup'])document.addEventListener(t,e=>{if(armed&&!e.buttons&&!inside(e))armed=false;},true);
- g.addEventListener('wheel',e=>{if(!armed&&!e.ctrlKey&&!e.metaKey)e.stopImmediatePropagation();},{capture:true});
- Plotly.newPlot(g,p.data,l,{responsive:true,displaylogo:false,displayModeBar:false,scrollZoom:true}).then(()=>{
-  g.on('plotly_relayout',e=>{if(Object.keys(e).some(k=>k.startsWith('xaxis')))fit(g,bounds);});
-  g.on('plotly_restyle',()=>fit(g,bounds));
- });
+ Plotly.newPlot('panel-'+i,p.data,l,{responsive:true,displaylogo:false,displayModeBar:false,scrollZoom:true});
 });
-function first(x,a){let lo=0,hi=x.length;while(lo<hi){const m=(lo+hi)>>1;if(x[m]<a)lo=m+1;else hi=m;}return lo;}
-// Plotly date-axis strings ("YYYY-MM-DD[ hh[:mm[:ss.ffff]]]", UTC) to and from epoch ms.
-function ms(s){const [d,t='00']=String(s).split(' ');return Date.parse(d+'T'+(t+':00:00').slice(0,8)+'Z');}
-function day(v){return new Date(v).toISOString().slice(0,19).replace('T',' ');}
-function fit(g,bounds){
- const upd={};
- if(bounds){
-  // Keep the window inside the data with its width intact (Plotly's minallowed squeezes it instead).
-  let [A,B]=g.layout.xaxis.range.map(ms); const [lo,hi]=bounds, w=B-A;
-  if(w>=hi-lo){A=lo;B=hi;} else if(A<lo){A=lo;B=lo+w;} else if(B>hi){B=hi;A=hi-w;}
-  if(A!==ms(g.layout.xaxis.range[0])||B!==ms(g.layout.xaxis.range[1]))upd['xaxis.range']=[day(A),day(B)];
- }
- // Date strings compare lexicographically; they share the YYYY-MM-DD prefix.
- const [a,b]=upd['xaxis.range']||g.layout.xaxis.range.map(String), ext={y:[Infinity,-Infinity],y2:[Infinity,-Infinity]};
- g.data.forEach(t=>{
-  if(t.visible===false||t.visible==='legendonly')return;
-  const e=ext[t.yaxis||'y'];
-  for(let k=first(t.x,a);k<t.x.length&&t.x[k]<=b;k++){const v=t.y[k];if(v!=null){if(v<e[0])e[0]=v;if(v>e[1])e[1]=v;}}
- });
- for(const [k,ax] of [['y','yaxis'],['y2','yaxis2']]){
-  const [m,M]=ext[k]; if(m>M)continue;
-  const pad=(M-m)*0.06||Math.abs(M)*0.02||1; upd[ax+'.range']=[m-pad,M+pad];
- }
- if(Object.keys(upd).length)Plotly.relayout(g,upd);
-}
-function resetPanel(i){Plotly.relayout('panel-'+i,{'xaxis.autorange':true});}
+function resetPanel(i){Plotly.relayout('panel-'+i,{'xaxis.autorange':true,'yaxis.autorange':true,'yaxis2.autorange':true});}
 </script></main></body></html>'''
     Path(output).write_text(page)
     print(f"Wrote {output}: eight panels; seven independently disclosed QVIX feeds")
